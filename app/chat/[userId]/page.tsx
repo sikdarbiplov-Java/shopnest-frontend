@@ -95,7 +95,12 @@ export default function ChatPage() {
     }
   };
 
-  // ✅ LOGOUT FUNCTION
+  // Auto scroll when typing (UX improvement)
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [text]);
+
+  // Logout
   const logout = () => {
     sessionStorage.removeItem('token');
     sessionStorage.removeItem('user');
@@ -105,13 +110,12 @@ export default function ChatPage() {
   if (!currentUser) return <div className="p-10">Loading...</div>;
 
   return (
-    <div className="flex flex-col h-screen bg-gray-100">
+    // ✅ FIXED HEIGHT (important for mobile keyboard)
+    <div className="flex flex-col h-[100dvh] bg-gray-100">
 
-      {/* HEADER WITH LOGOUT */}
+      {/* HEADER */}
       <div className="p-4 bg-white border-b flex justify-between items-center shadow-sm">
-        <div className="font-semibold text-lg">
-          Chat
-        </div>
+        <div className="font-semibold text-lg">Chat</div>
 
         <button
           onClick={logout}
@@ -149,7 +153,7 @@ export default function ChatPage() {
       </div>
 
       {/* INPUT */}
-      <div className="p-3 bg-white border-t flex items-center gap-2">
+      <div className="p-3 bg-white border-t flex items-center gap-2 pb-[env(safe-area-inset-bottom)]">
 
         <input
           value={text}

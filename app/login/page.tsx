@@ -105,7 +105,7 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <p className="text-center text-sm text-gray-700 mt-5">
+        {/* <p className="text-center text-sm text-gray-700 mt-5">
           Don’t have an account?{' '}
           <span
             className="text-blue-600 font-semibold cursor-pointer hover:underline"
@@ -115,7 +115,7 @@ export default function LoginPage() {
           >
             Register
           </span>
-        </p>
+        </p> */}
       </div>
     </div>
   );
